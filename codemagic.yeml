@@ -1,0 +1,15 @@
+workflows:
+  android-workflow:
+    name: Android Workflow
+    max_build_duration: 60
+    environment:
+      android_signing:
+        keystore_reference: debug_keystore
+    scripts:
+      - name: Build Android App
+        script: |
+          ./gradlew assembleRelease
+    artifacts:
+      - build/app/outputs/apk/release/**/*.apk
+
+    
